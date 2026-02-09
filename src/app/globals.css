@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,700;0,800;1,600;1,700;1,800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #111827;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #111827;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #111827;
+
+  --color-primary: #4A7FA7;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #000000;
+  --color-secondary-foreground: #ffffff;
+
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #6B7280;
+
+  --color-accent: #4A7FA7;
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #fafafa;
+
+  --color-border: #000000;
+  --color-input: #000000;
+  --color-ring: #4A7FA7;
+
+  --color-chart-1: #4A7FA7;
+  --color-chart-2: #000000;
+  --color-chart-3: #111827;
+  --color-chart-4: #6B7280;
+  --color-chart-5: #E5E7EB;
+
+  --color-sidebar: #ffffff;
+  --color-sidebar-foreground: #111827;
+  --color-sidebar-primary: #4A7FA7;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #f5f5f5;
+  --color-sidebar-accent-foreground: #4A7FA7;
+  --color-sidebar-border: #E5E7EB;
+  --color-sidebar-ring: #4A7FA7;
+
+  --radius-lg: 0.5rem;
+  --radius-md: 4px;
+  --radius-sm: 2px;
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Inter", sans-serif;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  --color-brand-primary: #4A7FA7;
+  --color-brand-primary-hover: #3A6A8C;
+  --color-brand-black: #000000;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #000000;
+  }
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #111827;
+    --card: #ffffff;
+    --card-foreground: #111827;
+    --popover: #ffffff;
+    --popover-foreground: #111827;
+    --primary: #4A7FA7;
+    --primary-foreground: #ffffff;
+    --secondary: #000000;
+    --secondary-foreground: #ffffff;
+    --muted: #f5f5f5;
+    --muted-foreground: #6B7280;
+    --accent: #4A7FA7;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --destructive-foreground: #fafafa;
+    --border: #000000;
+    --input: #000000;
+    --ring: #4A7FA7;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-weight: 800;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.9;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    line-height: 1.1;
+    color: var(--color-brand-primary);
+  }
+
+  p {
+    font-weight: 300;
+    line-height: 1.6;
+    font-size: 1.125rem;
+  }
+
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 1280px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select {
+    border: none;
+    border-bottom: 1px solid #000000;
+    border-radius: 0;
+    padding: 0.75rem 0;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 0.875rem;
+  }
+
+  input:focus, select:focus {
+    border-bottom-width: 2px;
+  }
+
+  textarea {
+    border: 1px solid #000000;
+    border-radius: 4px;
+    padding: 1rem;
+    width: 100%;
+    min-height: 400px;
+    outline: none;
+    background: transparent;
+  }
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .font-hero-italic {
+    font-style: italic;
+    font-weight: 800;
+  }
+
+  .nav-link {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--color-brand-primary);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-brand-primary-hover);
+  }
+
+  .section-divider {
+    height: 1px;
+    background-color: #000000;
+    width: 100%;
+  }
+
+  .pill-badge {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+  }
+}
